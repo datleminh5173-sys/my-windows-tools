@@ -1,0 +1,41 @@
+﻿diff --git a/crates/shell/src/acts.rs b/crates/shell/src/acts.rs
+index c413777..37ec7aa 100644
+--- a/crates/shell/src/acts.rs
++++ b/crates/shell/src/acts.rs
+@@ -125,7 +125,12 @@ impl App {
+                 }
+             }
+             Act::Window(h) => {
++                let prev = self.before;
+                 self.close(false);
++                // Minimize a fullscreen/borderless game when switching away so it doesn't linger behind desktop windows.
++                if prev != 0 && prev != h && wins::exists(prev) && wins::fullscreen(prev).is_some() {
++                    wins::minimize(prev);
++                }
+                 wins::activate(h);
+             }
+             Act::ShowDesktop => self.show_desktop(),
+diff --git a/crates/shell/src/views/bar.rs b/crates/shell/src/views/bar.rs
+index dd93a19..4c96699 100644
+--- a/crates/shell/src/views/bar.rs
++++ b/crates/shell/src/views/bar.rs
+@@ -269,7 +269,18 @@ fn island(f: &mut Flow, st: &State, ctx: Ctx, i: Island) {
+         Island::Pill => return pill(f, st),
+         Island::Apps => return apps(f, st, ctx),
+         Island::Tray => return tray(f, st, ctx),
+-        Island::ShowDesktop => return f.add(H, |ui, r| ui.p.icon(g::SCREEN, r, 18.0, c.text)),
++        Island::ShowDesktop => {
++            // Crisp door icon ("hình cánh cửa") to minimize all windows and show desktop.
++            return f.add(H, |ui, r| {
++                let (x, y) = (r.cx(), r.cy());
++                // Outer door frame
++                ui.p.stroke(rect(x - 6.0, y - 8.0, 12.0, 16.0), 1.8, 1.4, c.text);
++                // Inner door leaf slightly inset
++                ui.p.fill(rect(x - 4.0, y - 6.0, 7.2, 12.0), 1.0, c.text.alpha(0.18));
++                // Doorknob dot on right edge
++                ui.p.fill(rect(x + 2.2, y - 0.8, 2.0, 2.0), 1.0, c.text);
++            });
++        }
+         Island::Status => {
+             f.gap(6.0);
+             let chunk = |f: &mut Flow, label: &str, detail: String, act: Act, draw: &mut dyn FnMut(&mut Flow)| {

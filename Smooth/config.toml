@@ -1,0 +1,112 @@
+[general]
+language = "vi"
+name = ""
+size = "normal"
+replace_taskbar = true
+win_key = true
+alt_tab = true
+media_keys = true
+clips_key = true
+clock = "auto"
+week_starts_monday = true
+welcomed = true
+updates = true
+
+[look]
+theme = "dark"
+glass = "wallpaper"
+tint = 0.885
+accent = "#f472b6"
+font = ""
+style = "springy"
+speed = "snappy"
+marquee = true
+album_colour = true
+
+[bar]
+edge = "bottom"
+order = [
+    "disk",
+    "memory",
+    "cpu",
+    "gpu",
+    "apps",
+    "status",
+    "pill",
+    "show-desktop",
+    "network",
+]
+all_screens = true
+apps_on = "everywhere"
+floating_panels = true
+hide = "never"
+reserve_space = true
+icon_size = 26.0
+magnify = true
+middle_click_closes = false
+labels = true
+disk = "free"
+pins = [
+    "Chrome",
+    "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App",
+    '{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\UltraViewer\UltraViewer_Desktop.exe',
+    "Microsoft.Windows.Explorer",
+    "Microsoft.VisualStudioCode",
+    "electron.app.Antigravity",
+    "com.vng.zalo",
+    "com.genoffice.app",
+    "com.termius.mac",
+    '{6D809377-6AF0-444B-8957-A3773F02200E}\CrossDesk\CrossDesk.exe',
+]
+hidden_apps = []
+tray_pins = []
+
+[bar.icons]
+
+[home]
+media = true
+timer = true
+stash = true
+todo = true
+notifications = true
+calendar = true
+focus_minutes = 25
+
+[weather]
+units = "celsius"
+
+[search]
+engine = "google"
+files = true
+recent = true
+all_apps = true
+
+[alerts]
+do_not_disturb = false
+in_pill = true
+codes = true
+seconds = 6
+agents = "off"
+shots = true
+muted = []
+
+[games]
+step_aside = true
+exes = []
+
+[feeds]
+github = ""
+calendars = []
+clipboard = true
+
+[ai]
+t3 = true
+claude = true
+codex = true
+sources = []
+number = "fullest"
+count = "left"
+detail = "rings"
+warn = true
+
+[ai.accounts]

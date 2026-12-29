@@ -1,0 +1,56 @@
+﻿; UniKey Pro Game List (one exe per line)
+valorant-win64-shipping.exe
+valorant.exe
+cs2.exe
+csgo.exe
+league of legends.exe
+dota2.exe
+tslgame.exe
+genshinimpact.exe
+starrail.exe
+zenlesszonezero.exe
+minecraft.windows.exe
+javaw.exe
+robloxplayerbeta.exe
+gta5.exe
+r5apex.exe
+fortniteclient-win64-shipping.exe
+overwatch.exe
+rocketleague.exe
+eldenring.exe
+cyberpunk2077.exe
+narakabladepoint.exe
+crossfire.exe
+audition.exe
+fclauncher.exe
+fconline.exe
+fifa23.exe
+fc24.exe
+fc25.exe
+cod.exe
+modernwarfare.exe
+pubglite-win64-shipping.exe
+destiny2.exe
+warframe.x64.exe
+pathofexile.exe
+pathofexile2.exe
+blackdesert64.exe
+honkai.exe
+wuthering waves.exe
+client-win64-shipping.exe
+palworld-win64-shipping.exe
+terraria.exe
+stardew valley.exe
+osu!.exe
+left4dead2.exe
+hl2.exe
+deadbydaylight-win64-shipping.exe
+rainbowsix.exe
+brawlhalla.exe
+crossdesk.exe
+ultraviewer_desktop.exe
+rustdesk.exe
+anydesk.exe
+teamviewer.exe
+parsec.exe
+mstsc.exe
