@@ -372,6 +372,7 @@ std::wstring VietEngine::composeFromRaw(const std::wstring& raw, bool& validViet
     std::wstring buf;
     buf.reserve(raw.size());
     bool lastWasStandaloneW = false;
+    bool literalWMode = false;
 
     auto hasVowelInBuf = [&]() {
         for (wchar_t c : buf) {
@@ -472,11 +473,16 @@ std::wstring VietEngine::composeFromRaw(const std::wstring& raw, bool& validViet
                 if (canMerge) handled = applyShape(buf, L'o', 1);
             }
             else if (lc == L'w') {
-                if (lastWasStandaloneW && !buf.empty()) {
+                if (literalWMode) {
+                    // Already escaped ww -> w: keep outputting literal w for www, wwww, ...
+                    buf.push_back(ch);
+                    handled = true;
+                } else if (lastWasStandaloneW && !buf.empty()) {
                     // ww -> w (escape standalone w -> ư back to literal w)
                     bool up = isUpperChar(buf.back());
                     buf.back() = up ? L'W' : L'w';
                     lastWasStandaloneW = false;
+                    literalWMode = true;
                     handled = true;
                 } else {
                     size_t beforeSz = buf.size();
@@ -553,6 +559,7 @@ std::wstring VietEngine::composeFromRaw(const std::wstring& raw, bool& validViet
         }
         if (lc != L'w') {
             lastWasStandaloneW = false;
+            literalWMode = false;
         }
     }
 

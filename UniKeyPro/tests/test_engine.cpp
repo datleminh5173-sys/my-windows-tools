@@ -167,6 +167,23 @@ int main() {
         checkEq("VIQR: tie^'ng -> ti\u1EBFng", typeWord(eng, L"tie^'ng"), L"ti\u1EBFng");
     }
 
+    // 3b. Repeated standalone 'w' tests (Telex)
+    {
+        VietEngine eng;
+        EngineConfig cfg;
+        cfg.method = InputMethod::Telex;
+        cfg.charset = Charset::Unicode;
+        cfg.standaloneWAsU = true;
+        cfg.spellCheck = false;
+        eng.setConfig(cfg);
+
+        checkEq("Telex: w -> \u01B0", typeWord(eng, L"w"), L"\u01B0");
+        checkEq("Telex: ww -> w", typeWord(eng, L"ww"), L"w");
+        checkEq("Telex: www -> ww", typeWord(eng, L"www"), L"ww");
+        checkEq("Telex: wwww -> www", typeWord(eng, L"wwww"), L"www");
+        checkEq("Telex: wwwww -> wwww", typeWord(eng, L"wwwww"), L"wwww");
+    }
+
     // 4. Charset conversion tests
     {
         std::wstring uni = L"Ti\u1EBFng Vi\u1EC7t";
