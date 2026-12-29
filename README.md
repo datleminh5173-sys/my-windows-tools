@@ -4,8 +4,8 @@ Repo tổng hợp hai công cụ Windows đã build sẵn và cấu hình sẵn 
 
 1. **Smooth** (fork tinh chỉnh từ [fursonek/smooth](https://github.com/fursonek/smooth), giấy phép GPL-3.0)
    - `Smooth/smooth.exe`: bản build release đã tinh chỉnh:
-     - Tự động thu nhỏ (minimize) game fullscreen/borderless khi chuyển sang cửa sổ khác (`crates/shell/src/acts.rs`).
      - Đổi icon nút **Show Desktop** thành hình **cánh cửa** rõ nét (`crates/shell/src/views/bar.rs`).
+     - *(Đã bỏ đoạn ép `SW_MINIMIZE` khi chuyển khỏi game fullscreen/borderless để Alt+Tab mượt, không bị giật/màn đen.)*
    - `Smooth/config.toml`: cấu hình cá nhân đã tinh chỉnh (ngôn ngữ tiếng Việt, theme tối, accent `#f472b6`, glass wallpaper, hiệu ứng `springy`/`snappy`, thứ tự island trên thanh bar, icon size `26`,...).
    - `Smooth/custom-changes.patch`: file patch git diff để áp dụng lại lên mã nguồn gốc nếu muốn tự build lại bằng Cargo.
 2. **UniKey Pro 1.0 (Game Guard)**

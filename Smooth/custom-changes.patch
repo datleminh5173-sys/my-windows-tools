@@ -1,21 +1,4 @@
-﻿diff --git a/crates/shell/src/acts.rs b/crates/shell/src/acts.rs
-index c413777..37ec7aa 100644
---- a/crates/shell/src/acts.rs
-+++ b/crates/shell/src/acts.rs
-@@ -125,7 +125,12 @@ impl App {
-                 }
-             }
-             Act::Window(h) => {
-+                let prev = self.before;
-                 self.close(false);
-+                // Minimize a fullscreen/borderless game when switching away so it doesn't linger behind desktop windows.
-+                if prev != 0 && prev != h && wins::exists(prev) && wins::fullscreen(prev).is_some() {
-+                    wins::minimize(prev);
-+                }
-                 wins::activate(h);
-             }
-             Act::ShowDesktop => self.show_desktop(),
-diff --git a/crates/shell/src/views/bar.rs b/crates/shell/src/views/bar.rs
+﻿diff --git a/crates/shell/src/views/bar.rs b/crates/shell/src/views/bar.rs
 index dd93a19..4c96699 100644
 --- a/crates/shell/src/views/bar.rs
 +++ b/crates/shell/src/views/bar.rs
