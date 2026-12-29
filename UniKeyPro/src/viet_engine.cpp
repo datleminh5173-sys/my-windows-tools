@@ -592,6 +592,42 @@ ProcessKeyResult VietEngine::processChar(wchar_t ch) {
 
     bool valid = true;
     std::wstring composedUni = composeFromRaw(rawKeys_, valid);
+
+    // Real-time English / non-Vietnamese word bypass:
+    // Once a word has an invalid Vietnamese initial consonant (e.g. w, f, j, z, sh, st, chr, ...)
+    // or a consonant sandwiched between vowels (e.g. disco, githu, code, serve, ...),
+    // typing more characters at the end can never make it a valid Vietnamese syllable.
+    // Stop applying tone/shape marks immediately instead of waiting until Space.
+    if (cfg_.spellCheck && cfg_.autoRestoreInvalid) {
+        std::wstring low;
+        low.reserve(composedUni.size());
+        int firstVowel = -1, lastVowel = -1;
+        for (size_t i = 0; i < composedUni.size(); ++i) {
+            wchar_t lc = toLowerUni(composedUni[i]);
+            low.push_back(lc);
+            wchar_t b; int s, t; bool u;
+            if (decomposeVowel(lc, b, s, t, u)) {
+                if (firstVowel < 0) firstVowel = static_cast<int>(i);
+                lastVowel = static_cast<int>(i);
+            }
+        }
+        if (firstVowel >= 0) {
+            std::wstring initial = low.substr(0, firstVowel);
+            bool initOk = false;
+            for (const wchar_t* ini : kValidInitials) {
+                if (initial == ini) { initOk = true; break; }
+            }
+            bool gapInVowels = false;
+            for (int i = firstVowel; i <= lastVowel; ++i) {
+                wchar_t b; int s, t; bool u;
+                if (!decomposeVowel(low[i], b, s, t, u)) { gapInVowels = true; break; }
+            }
+            if (!initOk || gapInVowels) {
+                composedUni = rawKeys_;
+            }
+        }
+    }
+
     std::wstring encoded = encodeFromUnicode(composedUni, cfg_.charset);
 
     // If nothing changed vs appending ch directly to previous output

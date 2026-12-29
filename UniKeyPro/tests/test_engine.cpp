@@ -184,6 +184,27 @@ int main() {
         checkEq("Telex: wwwww -> wwww", typeWord(eng, L"wwwww"), L"wwww");
     }
 
+    // 3c. Real-time English word bypass tests (no Space needed!)
+    {
+        VietEngine eng;
+        EngineConfig cfg;
+        cfg.method = InputMethod::Telex;
+        cfg.charset = Charset::Unicode;
+        cfg.standaloneWAsU = false;
+        cfg.spellCheck = true;
+        cfg.autoRestoreInvalid = true;
+        eng.setConfig(cfg);
+
+        checkEq("English live: winrust -> winrust", typeWord(eng, L"winrust"), L"winrust");
+        checkEq("English live: discord -> discord", typeWord(eng, L"discord"), L"discord");
+        checkEq("English live: chrome -> chrome", typeWord(eng, L"chrome"), L"chrome");
+        checkEq("English live: steam -> steam", typeWord(eng, L"steam"), L"steam");
+        checkEq("English live: github -> github", typeWord(eng, L"github"), L"github");
+        checkEq("English live: windows -> windows", typeWord(eng, L"windows"), L"windows");
+        checkEq("English live: file -> file", typeWord(eng, L"file"), L"file");
+        checkEq("English live: shift -> shift", typeWord(eng, L"shift"), L"shift");
+    }
+
     // 4. Charset conversion tests
     {
         std::wstring uni = L"Ti\u1EBFng Vi\u1EC7t";
