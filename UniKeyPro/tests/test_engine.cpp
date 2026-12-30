@@ -110,6 +110,14 @@ int main() {
         checkEq("Telex: aaa -> aa (escape)", typeWord(eng, L"aaa"), L"aa");
         checkEq("Telex: ass -> as (undo tone)", typeWord(eng, L"ass"), L"as");
         checkEq("Telex: hoaf (modern) -> ho\u00E0", typeWord(eng, L"hoaf"), L"ho\u00E0");
+        checkEq("Telex: hoawcj -> ho\u1EB7c", typeWord(eng, L"hoawcj"), L"ho\u1EB7c");
+        checkEq("Telex: hoacwj -> ho\u1EB7c", typeWord(eng, L"hoacwj"), L"ho\u1EB7c");
+        checkEq("Telex: hoajcw -> ho\u1EB7c", typeWord(eng, L"hoajcw"), L"ho\u1EB7c");
+        checkEq("Telex: hoaww -> hoaw (escape)", typeWord(eng, L"hoaww"), L"hoaw");
+        checkEq("Telex: hoangw -> ho\u0103ng", typeWord(eng, L"hoangw"), L"ho\u0103ng");
+        checkEq("Telex: quacwj -> qu\u1EB7c", typeWord(eng, L"quacwj"), L"qu\u1EB7c");
+        checkEq("Telex: muaw -> m\u01B0a", typeWord(eng, L"muaw"), L"m\u01B0a");
+        checkEq("Telex: chuaw -> ch\u01B0a", typeWord(eng, L"chuaw"), L"ch\u01B0a");
         checkEq("Telex: w standalone -> \u01B0", typeWord(eng, L"w"), L"\u01B0");
         checkEq("Telex: ww -> w (escape)", typeWord(eng, L"ww"), L"w");
         checkEq("Telex: WW -> W (escape)", typeWord(eng, L"WW"), L"W");

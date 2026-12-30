@@ -277,6 +277,10 @@ bool VietEngine::applyShape(std::wstring& buf, wchar_t targetBase, int newShape)
     for (int i = static_cast<int>(buf.size()) - 1; i >= 0; --i) {
         wchar_t base; int shape, tone; bool upper;
         if (decomposeVowel(buf[i], base, shape, tone, upper) && base == targetBase) {
+            // Skip 'u' in 'qu' when applying horn (quw must not turn into qư)
+            if (newShape == 2 && targetBase == L'u' && i > 0 && toLowerUni(buf[i - 1]) == L'q') {
+                continue;
+            }
             if (shape == newShape) {
                 // Double press undoes shape (e.g., aaa -> aa)
                 buf[i] = composeVowel(base, 0, tone, upper);
@@ -416,6 +420,27 @@ std::wstring VietEngine::composeFromRaw(const std::wstring& raw, bool& validViet
                     }
                     buf[i - 1] = composeVowel(L'u', 2, t0, u0);
                     return true;
+                }
+            }
+            // In Telex, 'oa' + w -> 'oă' (never 'ơa' — fixes hoawcj/hoacwj -> hoặc)
+            // and 'qua' + w -> 'quă' (since 'u' belongs to 'qu' initial).
+            if (cfg_.method == InputMethod::Telex || cfg_.method == InputMethod::SimpleTelex) {
+                for (int i = static_cast<int>(buf.size()) - 1; i >= 1; --i) {
+                    wchar_t b1, b0; int s1, s0, t1, t0; bool u1, u0;
+                    if (decomposeVowel(buf[i], b1, s1, t1, u1) &&
+                        decomposeVowel(buf[i - 1], b0, s0, t0, u0) &&
+                        b1 == L'a') {
+                        bool isOA = (b0 == L'o' && s0 == 0);
+                        bool isQUA = (b0 == L'u' && s0 == 0 && i >= 2 && toLowerUni(buf[i - 2]) == L'q');
+                        if (isOA || isQUA) {
+                            if (s1 == 2) {
+                                buf[i] = composeVowel(L'a', 0, t1, u1);
+                                return false;
+                            }
+                            buf[i] = composeVowel(L'a', 2, t1, u1);
+                            return true;
+                        }
+                    }
                 }
             }
             // Check o -> ơ (handles quow -> quơ too)
